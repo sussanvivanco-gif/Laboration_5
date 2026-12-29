@@ -212,9 +212,10 @@ function loadHistory() {
  */
 function renderHistory() {
     // Rensa tidigare visad historik
+    historySection.innerHTML = "";
     // Skriv ut innehållet i history till DOM
     //  loopa igenom och skapa en sektion för varje studentkort i historiken.
-    for (let i = 0; i < history.length; i++) {
+    for (let i = history.length -1; i >= 0; i--) {
         const historySectionEl = document.createElement("section");
 
         const pHistory= document.createElement("p");
