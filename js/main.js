@@ -27,12 +27,16 @@ form.addEventListener("submit", onSubmit);
 clearButton.addEventListener("click", clearForm);
 deleteHistoryButton.addEventListener("click", deleteHistory);
 
+
+
 // Array som används för felmeddelanden
 let errors = [];
 
 
 // Array som innehåller sparade studentkort
 let history = [];
+
+loadHistory(); //S:historiken laddas om automatiskt när sidan öppnas
 
 /**
  * Validerar formulärets inmatning.
@@ -79,7 +83,7 @@ function validateForm(fullname, email, phone) {
         validate = false;
     }
 
-    if (!email.includes ("@")) {
+    else if (!email.includes ("@")) {
         errors.push ("Ange en giltig e-postadress");
         emailInput.style.border = "2px solid red";
         validate = false;
@@ -199,22 +203,7 @@ function loadHistory() {
 
     renderHistory();
 
-//  loopa igenom och skapa en sektion för varje studentkort i historiken.
-    for (let i = 0; i < users.length; i++) {
-        const historySectionEl = document.createElement("section");
 
-        const pHistory= document.createElement("p");
-        pHistory.innerHTML = `Namn: ${users[i].fullname} 
-        <br>
-        E-post: ${users[i].email}
-        <br>
-        Telefon: ${users[i].phone}
-        <br>
-        Typsnitt: ${users[i].font}`;
-        
-        historySectionEl.appendChild(pHistory);
-        historySection.appendChild(historySectionEl);
-    }
 }
 
 
@@ -223,7 +212,24 @@ function loadHistory() {
  */
 function renderHistory() {
     // Rensa tidigare visad historik
+    historySection.innerHTML = "";
     // Skriv ut innehållet i history till DOM
+    //  loopa igenom och skapa en sektion för varje studentkort i historiken.
+    for (let i = history.length -1; i >= 0; i--) {
+        const historySectionEl = document.createElement("section");
+
+        const pHistory= document.createElement("p");
+        pHistory.innerHTML = `Namn: ${history[i].fullname} 
+        <br>
+        E-post: ${history[i].email}
+        <br>
+        Telefon: ${history[i].phone}
+        <br>
+        Typsnitt: ${history[i].font}`;
+        
+        historySectionEl.appendChild(pHistory);
+        historySection.appendChild(historySectionEl);
+    }
 }
 
 /**
@@ -235,6 +241,13 @@ function clearForm() {
     emailInput.value = "";
     phoneInput.value = "";  
     // Rensa eventuella felmeddelanden
+    errorList.innerHTML = "";
+    errors = [];
+    
+    fullnameInput.style.border = "1px solid #ccc";
+    emailInput.style.border = "1px solid #ccc";
+    phoneInput.style.border = "1px solid #ccc";
+    
 }
 
 
