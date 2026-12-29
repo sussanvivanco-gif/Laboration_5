@@ -83,7 +83,7 @@ function validateForm(fullname, email, phone) {
         validate = false;
     }
 
-    if (!email.includes ("@")) {
+    else if (!email.includes ("@")) {
         errors.push ("Ange en giltig e-postadress");
         emailInput.style.border = "2px solid red";
         validate = false;
@@ -241,6 +241,13 @@ function clearForm() {
     emailInput.value = "";
     phoneInput.value = "";  
     // Rensa eventuella felmeddelanden
+    errorList.innerHTML = "";
+    errors = [];
+    
+    fullnameInput.style.border = "1px solid #ccc";
+    emailInput.style.border = "1px solid #ccc";
+    phoneInput.style.border = "1px solid #ccc";
+    
 }
 
 
